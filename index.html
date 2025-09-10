@@ -86,10 +86,11 @@
   </footer>
 
   <!-- Nhạc ru ngủ -->
-  <audio id="lullaby" autoplay loop>
-    <source src="music.mp3" type="audio/mpeg">
-    Trình duyệt của bạn không hỗ trợ phát nhạc.
-  </audio>
+  <audio id="lullaby" loop>
+  <source src="music.mp3" type="audio/mpeg">
+  Trình duyệt của bạn không hỗ trợ phát nhạc.
+</audio>
+
 
   <script>
     // Tạo 1000 lời chúc
@@ -115,19 +116,24 @@
 
     // Cuộn nội dung từ từ khi click
     let scrolling = false;
-    function startScrolling() {
-      if (scrolling) return; // Ngăn lặp nhiều lần
-      scrolling = true;
-      const scrollSpeed = 1; // px mỗi lần cuộn
-      const scrollInterval = 30; // mili giây
-      const interval = setInterval(() => {
-        container.scrollTop += scrollSpeed;
-        // Dừng khi chạm đáy
-        if (container.scrollTop + container.clientHeight >= container.scrollHeight) {
-          clearInterval(interval);
-        }
-      }, scrollInterval);
+function startScrolling() {
+  if (scrolling) return; // Ngăn lặp nhiều lần
+  scrolling = true;
+
+  // Bắt đầu phát nhạc khi user click
+  document.getElementById("lullaby").play();
+
+  const scrollSpeed = 1; // px mỗi lần cuộn
+  const scrollInterval = 30; // mili giây
+  const interval = setInterval(() => {
+    container.scrollTop += scrollSpeed;
+    // Dừng khi chạm đáy
+    if (container.scrollTop + container.clientHeight >= container.scrollHeight) {
+      clearInterval(interval);
     }
+  }, scrollInterval);
+}
+
   </script>
 
 </body>
